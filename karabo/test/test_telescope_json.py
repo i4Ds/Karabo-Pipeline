@@ -13,7 +13,18 @@ from karabo.simulation.interferometer import InterferometerSimulation
 from karabo.simulation.observation import Observation
 from karabo.simulation.sky_model import SkyModel
 from karabo.simulation.telescope import Telescope
-from karabo.simulation.telescope_versions import ALMAVersions, SKAMidAAStarVersions
+from karabo.simulation.telescope_versions import (
+    ALMAVersions,
+    SKALowAA0Point5Versions,
+    SKALowAA1Versions,
+    SKALowAA4Versions,
+    SKALowAAStarVersions,
+    SKAMidAA0Point5Versions,
+    SKAMidAA1Versions,
+    SKAMidAA2Versions,
+    SKAMidAA4Versions,
+    SKAMidAAStarVersions,
+)
 from karabo.simulator_backend import SimulatorBackend
 from karabo.util.data_util import get_module_absolute_path
 
@@ -23,10 +34,19 @@ SKA_MID_AASTAR_JSON = os.path.join(
     "SKA-MID-AAstar.ska-ost-array-config-3.2.0.json",
 )
 
+# SKA dish samples from the SKA-Mid AA* JSON (ska-ost-senscalc 12.0.1)
 SEFD = {
     "Band 1": [[0.35e9, 1671.3], [0.7e9, 550.9]],
     "Band 2": [[0.95e9, 326.8], [1.76e9, 281.3]],
 }
+
+
+def _bundled_json(name: str) -> str:
+    return os.path.join(
+        get_module_absolute_path(),
+        "data",
+        f"{name}.ska-ost-array-config-3.2.0.json",
+    )
 
 
 def _ska_mid_aastar_tm() -> Telescope:
@@ -227,6 +247,58 @@ def test_bundled_ska_mid_aastar_json():
     assert tel.sefd_reference["source"] == "ska-ost-senscalc 12.0.1"
 
 
+@pytest.mark.parametrize(
+    "assembly, versions, n_ska, n_meerkat",
+    [
+        ("AA0.5", SKAMidAA0Point5Versions, 4, 0),
+        ("AA1", SKAMidAA1Versions, 8, 0),
+        ("AA2", SKAMidAA2Versions, 64, 0),
+        ("AAstar", SKAMidAAStarVersions, 80, 64),
+        ("AA4", SKAMidAA4Versions, 133, 64),
+    ],
+)
+def test_bundled_ska_mid_json_matches_tm(assembly, versions, n_ska, n_meerkat):
+    name = f"SKA-MID-{assembly}"
+    tel = Telescope.from_json(_bundled_json(name))
+    tm = Telescope.constructor(name, versions.SKA_OST_ARRAY_CONFIG_2_3_1)
+    assert tel.name == name
+    assert _geometry(tel) == _geometry(tm)
+
+    ska = [s for s in tel.stations if s.name.startswith("SKA")]
+    meerkat = [s for s in tel.stations if s.name.startswith("M")]
+    assert len(ska) == n_ska and len(meerkat) == n_meerkat
+    assert {s.dish_diameter_m for s in ska} == {15.0}
+    assert all(set(s.sefd) == {"Band 1", "Band 2", "Band 5a", "Band 5b"} for s in ska)
+    assert all(set(s.sefd) == {"Band 1", "Band 2"} for s in meerkat)
+
+
+# Low AA2 is not bundled as JSON: ska-ost-array-config 3.2.0 changed its stations
+@pytest.mark.parametrize(
+    "assembly, versions, n_stations",
+    [
+        ("AA0.5", SKALowAA0Point5Versions, 4),
+        ("AA1", SKALowAA1Versions, 16),
+        ("AAstar", SKALowAAStarVersions, 307),
+        ("AA4", SKALowAA4Versions, 512),
+    ],
+)
+def test_bundled_ska_low_json_matches_tm(assembly, versions, n_stations):
+    name = f"SKA-LOW-{assembly}"
+    tel = Telescope.from_json(_bundled_json(name))
+    tm = Telescope.constructor(name, versions.SKA_OST_ARRAY_CONFIG_2_3_1)
+    assert tel.name == name
+    assert len(tel.stations) == n_stations
+    assert _geometry(tel) == _geometry(tm)
+    assert {s.dish_diameter_m for s in tel.stations} == {38.0}
+    assert all(set(s.sefd) == {"Low"} for s in tel.stations)
+
+    sefd = tel.stations[0].sefd["Low"]
+    assert sefd[0, 0] < 50e6 and 349e6 < sefd[-1, 0] < 350e6
+    # Galactic emission makes the SEFD fall steeply above 50 MHz
+    assert sefd[0, 1] > 5 * sefd[:, 1].min()
+    assert tel.sefd_reference["elevation_deg"] == 90.0
+
+
 def test_sdp_telescope_has_names_and_diameters():
     tel = Telescope.constructor("MID", backend=SimulatorBackend.SDP)
     config = tel.SDP_configuration
@@ -235,14 +307,38 @@ def test_sdp_telescope_has_names_and_diameters():
     assert all(s.sefd is None for s in tel.stations)
 
 
-def test_oskar_simulation_from_json_matches_tm():
+# Start time and frequency per telescope; the start times put the test sky
+# (RA 20 deg, Dec -30 deg) within 4 deg of the zenith at each site
+SIMULATION_SETUP = {
+    "MID": (datetime(2000, 3, 20, 12, 6, 39), 1.4e9),
+    "LOW": (datetime(2000, 3, 20, 5, 40), 150e6),
+}
+
+
+# Low AA2 has no bundled JSON
+@pytest.mark.parametrize(
+    "name, versions",
+    [
+        ("SKA-MID-AA0.5", SKAMidAA0Point5Versions),
+        ("SKA-MID-AA1", SKAMidAA1Versions),
+        ("SKA-MID-AA2", SKAMidAA2Versions),
+        ("SKA-MID-AAstar", SKAMidAAStarVersions),
+        ("SKA-MID-AA4", SKAMidAA4Versions),
+        ("SKA-LOW-AA0.5", SKALowAA0Point5Versions),
+        ("SKA-LOW-AA1", SKALowAA1Versions),
+        ("SKA-LOW-AAstar", SKALowAAStarVersions),
+        ("SKA-LOW-AA4", SKALowAA4Versions),
+    ],
+)
+def test_oskar_simulation_from_json_matches_tm(name, versions):
+    start, frequency_hz = SIMULATION_SETUP[name.split("-")[1]]
     observation = Observation(
         phase_centre_ra_deg=20,
         phase_centre_dec_deg=-30,
-        start_date_and_time=datetime(2000, 3, 20, 12, 6, 39),
+        start_date_and_time=start,
         length=timedelta(minutes=10),
         number_of_time_steps=2,
-        start_frequency_hz=1.4e9,
+        start_frequency_hz=frequency_hz,
         frequency_increment_hz=1e7,
         number_of_channels=1,
     )
@@ -253,12 +349,14 @@ def test_oskar_simulation_from_json_matches_tm():
         use_gpus=False,
         use_dask=False,
     )
+    tm = Telescope.constructor(name, versions.SKA_OST_ARRAY_CONFIG_2_3_1)
     data = []
-    for tel in [_ska_mid_aastar_tm(), Telescope.from_json(SKA_MID_AASTAR_JSON)]:
+    for tel in [tm, Telescope.from_json(_bundled_json(name))]:
         vis = simulation.run_simulation(tel, SkyModel.sky_test(), observation)
         with table(str(vis.path), ack=False) as ms:
             data.append(ms.getcol("DATA"))
-    assert data[0].shape == (2 * 144 * 143 // 2, 1, 4)
+    n = len(tm.stations)
+    assert data[0].shape == (2 * n * (n - 1) // 2, 1, 4)
     assert np.any(data[0] != 0)
     np.testing.assert_array_equal(data[0], data[1])
 

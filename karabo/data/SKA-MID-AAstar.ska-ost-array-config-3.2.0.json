@@ -8,7 +8,11 @@
     "altitude_m": 0.0
   },
   "sefd_reference": {
-    "source": "ska-ost-senscalc 12.0.1"
+    "source": "ska-ost-senscalc 12.0.1",
+    "convention": "per dish and per polarisation; excludes system efficiency and atmospheric attenuation",
+    "elevation_deg": 45.0,
+    "pwv_mm": 10,
+    "galactic_temperature": "17.1 K (0.408 GHz / f)^2.75"
   },
   "element_layouts": {
     "dish": [

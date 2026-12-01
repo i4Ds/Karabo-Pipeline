@@ -1,0 +1,504 @@
+{
+  "format": "karabo-telescope",
+  "version": 1,
+  "name": "SKA-MID-AA2",
+  "centre": {
+    "longitude_deg": 21.443803,
+    "latitude_deg": -30.712925,
+    "altitude_m": 0.0
+  },
+  "sefd_reference": {
+    "source": "ska-ost-senscalc 12.0.1",
+    "convention": "per dish and per polarisation; excludes system efficiency and atmospheric attenuation",
+    "elevation_deg": 45.0,
+    "pwv_mm": 10,
+    "galactic_temperature": "17.1 K (0.408 GHz / f)^2.75"
+  },
+  "element_layouts": {
+    "dish": [
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  "sefd_curves": {
+    "MID": {
+      "Band 1": [
+        [350000000.0, 1671.3],
+        [525000000.0, 769.2],
+        [700000000.0, 550.9],
+        [875000000.0, 488.0],
+        [1050000000.0, 495.8]
+      ],
+      "Band 2": [
+        [950000000.0, 326.8],
+        [1152500000.0, 303.2],
+        [1355000000.0, 291.6],
+        [1557500000.0, 285.1],
+        [1760000000.0, 281.3]
+      ],
+      "Band 5a": [
+        [4600000000.0, 277.7],
+        [5575000000.0, 291.6],
+        [6550000000.0, 306.1],
+        [7525000000.0, 321.0],
+        [8500000000.0, 336.6]
+      ],
+      "Band 5b": [
+        [8300000000.0, 333.4],
+        [10050000000.0, 362.8],
+        [11800000000.0, 394.8],
+        [13550000000.0, 430.7],
+        [15300000000.0, 473.0]
+      ]
+    }
+  },
+  "stations": [
+    {
+      "name": "SKA001",
+      "position_m": [537.407471, -40.486412, 2.084539],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA008",
+      "position_m": [-81518.942906, 44530.38417, -814.66262],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA013",
+      "position_m": [12745.904291, 16854.671868, -94.135184],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA014",
+      "position_m": [11928.743437, 10040.228975, -10.021876],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA015",
+      "position_m": [-6672.048799, 8241.035316, -45.465766],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA016",
+      "position_m": [-11309.111913, 7666.85287, -60.177725],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA019",
+      "position_m": [-16003.320701, 5976.106699, -52.312961],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA024",
+      "position_m": [1754.217079, 2912.49277, -13.975201],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA025",
+      "position_m": [-20404.642587, 2894.094012, -39.900673],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA027",
+      "position_m": [10284.647663, 1985.645611, 60.509591],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA028",
+      "position_m": [-1305.285452, 1348.814843, -13.763535],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA030",
+      "position_m": [-455.472738, 1171.915397, -10.611253],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA031",
+      "position_m": [-2131.259788, 1146.765701, -10.817086],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA032",
+      "position_m": [1991.445723, 1121.955934, -5.657632],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA033",
+      "position_m": [63.914413, 880.746136, -6.139302],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA034",
+      "position_m": [-2896.385842, 750.955083, -8.119149],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA035",
+      "position_m": [-269.541065, 710.536768, -6.27304],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA036",
+      "position_m": [143.531207, 566.169305, -3.774809],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA037",
+      "position_m": [1765.416018, 463.458581, -0.139312],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA038",
+      "position_m": [-307.742943, 444.859354, -4.670893],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA039",
+      "position_m": [-11.135908, 407.051909, -3.021243],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA040",
+      "position_m": [-835.783117, 435.988016, -7.047887],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA041",
+      "position_m": [-207.321523, 247.932567, -2.875958],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA042",
+      "position_m": [126.233036, 194.820791, -0.902658],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA043",
+      "position_m": [-451.465296, 182.614832, -3.657336],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA045",
+      "position_m": [812.151565, 132.584839, 0.887783],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA046",
+      "position_m": [53.323017, 121.97076, -0.980729],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA048",
+      "position_m": [-138.615819, 99.793001, -1.791403],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA049",
+      "position_m": [-21.865418, 90.701238, -1.030789],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA050",
+      "position_m": [60.824527, 81.165191, -0.649952],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA051",
+      "position_m": [10.938174, 79.61313, -0.869958],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA055",
+      "position_m": [-205.420541, 57.213227, -1.843114],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA061",
+      "position_m": [179.096504, 41.356657, 0.286198],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA063",
+      "position_m": [-820.024266, 30.682965, -4.523652],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA067",
+      "position_m": [125.933787, -1.775554, 0.216964],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA068",
+      "position_m": [-181.017728, -2.774573, -1.033961],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA070",
+      "position_m": [1397.872334, -7.438336, 3.244934],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA075",
+      "position_m": [12.758566, -44.687346, -0.084284],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA077",
+      "position_m": [-360.651753, -53.231034, -1.755058],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA079",
+      "position_m": [-19.863556, -56.440623, -0.095501],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA081",
+      "position_m": [77.579552, -75.180476, 0.481418],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA082",
+      "position_m": [23.689756, -82.055335, 0.351074],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA083",
+      "position_m": [-579.190552, -87.836064, -2.775598],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA089",
+      "position_m": [190.897242, -137.055119, 1.613263],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA091",
+      "position_m": [-24.039807, -205.468869, 1.112344],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA092",
+      "position_m": [352.640775, -216.673223, 2.698683],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA095",
+      "position_m": [-374.15089, -305.603543, -0.210238],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA096",
+      "position_m": [1124.31137, -312.530229, 5.359891],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA097",
+      "position_m": [13.054905, -343.962691, 1.896949],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA098",
+      "position_m": [-590.212526, -360.278839, -1.673574],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA099",
+      "position_m": [113.935177, -382.77272, 2.538334],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA100",
+      "position_m": [501.403123, -476.591108, 5.120588],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA101",
+      "position_m": [82.327644, -602.433335, 3.898376],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA102",
+      "position_m": [-713.4048, -644.70233, -1.094844],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA103",
+      "position_m": [-343.539218, -703.009551, 1.370457],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA104",
+      "position_m": [331.775486, -810.345538, 6.205181],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA106",
+      "position_m": [-1049.291091, -885.737313, -0.095724],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA108",
+      "position_m": [-948.690179, -1358.777693, 3.375036],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA109",
+      "position_m": [-589.777136, -1839.582135, 7.004289],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA113",
+      "position_m": [-4989.735028, -2596.734901, 12.597565],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA114",
+      "position_m": [826.509554, -2975.540047, 22.953524],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA123",
+      "position_m": [-1924.291706, -14266.835367, 95.215266],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA125",
+      "position_m": [1449.732364, -16895.446983, 115.470561],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA126",
+      "position_m": [6233.082659, -18491.762102, 235.892063],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "format": "karabo-telescope",
+  "version": 1,
+  "name": "SKA-MID-AA1",
+  "centre": {
+    "longitude_deg": 21.443803,
+    "latitude_deg": -30.712925,
+    "altitude_m": 0.0
+  },
+  "sefd_reference": {
+    "source": "ska-ost-senscalc 12.0.1",
+    "convention": "per dish and per polarisation; excludes system efficiency and atmospheric attenuation",
+    "elevation_deg": 45.0,
+    "pwv_mm": 10,
+    "galactic_temperature": "17.1 K (0.408 GHz / f)^2.75"
+  },
+  "element_layouts": {
+    "dish": [
+      [0.0, 0.0, 0.0]
+    ]
+  },
+  "sefd_curves": {
+    "MID": {
+      "Band 1": [
+        [350000000.0, 1671.3],
+        [525000000.0, 769.2],
+        [700000000.0, 550.9],
+        [875000000.0, 488.0],
+        [1050000000.0, 495.8]
+      ],
+      "Band 2": [
+        [950000000.0, 326.8],
+        [1152500000.0, 303.2],
+        [1355000000.0, 291.6],
+        [1557500000.0, 285.1],
+        [1760000000.0, 281.3]
+      ],
+      "Band 5a": [
+        [4600000000.0, 277.7],
+        [5575000000.0, 291.6],
+        [6550000000.0, 306.1],
+        [7525000000.0, 321.0],
+        [8500000000.0, 336.6]
+      ],
+      "Band 5b": [
+        [8300000000.0, 333.4],
+        [10050000000.0, 362.8],
+        [11800000000.0, 394.8],
+        [13550000000.0, 430.7],
+        [15300000000.0, 473.0]
+      ]
+    }
+  },
+  "stations": [
+    {
+      "name": "SKA001",
+      "position_m": [537.407471, -40.486412, 2.084539],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA036",
+      "position_m": [143.531207, 566.169305, -3.774809],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA046",
+      "position_m": [53.323017, 121.97076, -0.980729],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA048",
+      "position_m": [-138.615819, 99.793001, -1.791403],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA063",
+      "position_m": [-820.024266, 30.682965, -4.523652],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA077",
+      "position_m": [-360.651753, -53.231034, -1.755058],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA081",
+      "position_m": [77.579552, -75.180476, 0.481418],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    },
+    {
+      "name": "SKA100",
+      "position_m": [501.403123, -476.591108, 5.120588],
+      "elements": "dish",
+      "dish_diameter_m": 15.0,
+      "sefd": "MID"
+    }
+  ]
+}
