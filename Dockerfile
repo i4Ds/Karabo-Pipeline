@@ -5,7 +5,15 @@ RUN apt-get update && apt-get install -y git gcc gfortran libarchive13t64 wget c
 ENV LD_LIBRARY_PATH="/usr/local/cuda/compat:/usr/local/cuda/lib64" \
     PATH="/opt/conda/bin:${PATH}" \
     IS_DOCKER_CONTAINER="true"
-RUN wget --quiet https://repo.anaconda.com/miniconda/Miniconda3-py312_26.5.3-2-Linux-x86_64.sh -O ~/miniconda.sh && \
+# TARGETARCH is injected automatically by BuildKit (`docker buildx build`): "amd64" | "arm64".
+# Map it to the Miniconda installer naming scheme ("x86_64" | "aarch64").
+ARG TARGETARCH
+RUN case "${TARGETARCH}" in \
+      amd64) CONDA_ARCH="x86_64" ;; \
+      arm64) CONDA_ARCH="aarch64" ;; \
+      *) echo "Unsupported TARGETARCH: '${TARGETARCH}'" >&2; exit 1 ;; \
+    esac && \
+    wget --quiet "https://repo.anaconda.com/miniconda/Miniconda3-py312_26.5.3-2-Linux-${CONDA_ARCH}.sh" -O ~/miniconda.sh && \
     /bin/bash ~/miniconda.sh -b -p /opt/conda && \
     /opt/conda/bin/conda init && \
     rm ~/miniconda.sh
