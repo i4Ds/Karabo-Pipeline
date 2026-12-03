@@ -17,6 +17,7 @@ RUN case "${TARGETARCH}" in \
     /bin/bash ~/miniconda.sh -b -p /opt/conda && \
     /opt/conda/bin/conda init && \
     rm ~/miniconda.sh
+RUN printf 'channels:\n  - conda-forge\n' > /opt/conda/.condarc
 SHELL ["conda", "run", "-n", "base", "/bin/bash", "-c"]
 RUN conda install -y -n base \
         --override-channels \
@@ -38,7 +39,7 @@ RUN mkdir Karabo-Pipeline && \
     if [ "$BUILD" = "user" ] ; then \
     conda install -y --override-channels -c "nvidia/label/cuda-12.9.1" -c i4ds -c conda-forge karabo-pipeline="$KARABO_VERSION"; \
     elif [ "$BUILD" = "test" ] ; then \
-    conda env update -f="environment.yaml"; \
+    conda env update -f=environment.yaml && \
     python -m pip install --no-deps "."; \
     else \
     exit 1; \
