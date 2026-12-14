@@ -4,6 +4,7 @@ import warnings
 from typing import Optional, Union
 
 import numpy as np
+import numpy.typing as npt
 from astropy.io import fits
 from astropy.wcs import WCS, FITSFixedWarning
 from ska_sdp_datamodels.image import import_image_from_fits
@@ -80,7 +81,7 @@ def import_sdp_image_from_fits(
 
 
 def _sdp_image_from_fits_data(
-    data: np.ndarray,
+    data: npt.NDArray[np.float64],
     header: fits.Header,
     *,
     fits_path: Optional[FilePathType] = None,
