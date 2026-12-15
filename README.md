@@ -10,6 +10,11 @@
 [Examples](https://i4ds.github.io/Karabo-Pipeline/examples/examples.html) |
 [Contributors](CONTRIBUTORS.md)
 
+### Information
+**This repository will be accessible at a new URL on January 6. Commits must then be made to the new repository. 
+This URL will then be archived and will remain available for a while.** 
+
+### Introduction
 Karabo is a radio astronomy software distribution for validation and benchmarking of radio telescopes and algorithms. It can be used to simulate the behavior of the [Square Kilometer Array](https://www.skatelescope.org/the-ska-project/) or other supported telescopes. Our goal is to make installation and ramp-up easier for researchers and developers.
 
 Karabo includes and relies on OSKAR, SKA-SDP, WSClean, PyBDSF, [MIGHTEE](https://arxiv.org/abs/2211.05741), [GLEAM](https://www.mwatelescope.org/science/galactic-science/gleam/), Aratmospy, Eidos, Dask, Tools21cm plus configuration of 20 well-known telescopes. Karabo can simulate instrument behavior and atmospheric effects, run imaging algorithms, and evaluate results.
