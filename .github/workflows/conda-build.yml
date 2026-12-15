@@ -57,7 +57,7 @@ jobs:
       karabo-version: ${{ steps.bcs.outputs.karabo_version }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install Conda
         uses: conda-incubator/setup-miniconda@v4
         with:
