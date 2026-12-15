@@ -11,8 +11,8 @@
 [Contributors](CONTRIBUTORS.md)
 
 ### Information
-**This repository will be accessible at a new URL on January 6. Commits must then be made to the new repository. 
-This URL will then be archived and will remain available for a while.** 
+**This repository will be accessible at a new URL on January 6. Cloning and committing must then be made to the new repository. 
+This URL will be archived and will remain available for a while.** 
 
 ### Introduction
 Karabo is a radio astronomy software distribution for validation and benchmarking of radio telescopes and algorithms. It can be used to simulate the behavior of the [Square Kilometer Array](https://www.skatelescope.org/the-ska-project/) or other supported telescopes. Our goal is to make installation and ramp-up easier for researchers and developers.
