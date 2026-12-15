@@ -97,7 +97,18 @@ jobs:
       - name: Publish to Conda
         shell: bash -l {0}
         run: |
-          conda run -n base anaconda -t ${{ secrets.ANACONDA_SECRET }} upload /usr/share/miniconda/conda-bld/linux-64/karabo-pipeline-*.conda --force
+          shopt -s nullglob
+          packages=("$CONDA"/conda-bld/linux-64/karabo-pipeline-*.conda)
+
+          if [[ ${#packages[@]} -ne 1 ]]; then
+            echo "Expected exactly one karabo-pipeline package in $CONDA/conda-bld/linux-64, found ${#packages[@]}"
+            exit 1
+          fi
+
+          conda run -n base anaconda \
+            -t "${{ secrets.ANACONDA_SECRET }}" \
+            upload "${packages[0]}" \
+            --force
 
   test-conda-wheel:
     needs: conda-build
