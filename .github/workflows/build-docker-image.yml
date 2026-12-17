@@ -122,6 +122,8 @@ jobs:
         run: |
           docker build \
             --platform "${{ matrix.platform }}" \
+            --provenance=false \
+            --sbom=false \
             --build-arg GIT_REV=${{ env.gitrev }} \
             --build-arg BUILD=${{ env.build }} \
             --build-arg KARABO_VERSION=${{ env.version }} \
